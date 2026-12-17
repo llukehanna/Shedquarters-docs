@@ -69,7 +69,8 @@ In production every variable is a **Worker secret** (`npx wrangler secret put NA
 
 Cloudflare Workers (Free) + Neon (Free) + Workers KV, all on free tiers: 100k requests a day, 100 CU-hours, 1 GB of KV, and one Cron Trigger.
 The Next.js app runs on Workers through the OpenNext adapter (`@opennextjs/cloudflare`); `wrangler.jsonc` is the Worker's config and `custom-worker.ts` its entry.
-The Worker is `house-ladder`, served only at [die.lukeghanna.com](https://die.lukeghanna.com), attached as a Workers custom domain and declared as a `routes` entry (`custom_domain: true`) in `wrangler.jsonc` so every deploy keeps it.
+The Worker is `house-ladder`, served at [die.lukehanna.com](https://die.lukehanna.com), attached as a Workers custom domain and declared as a `routes` entry (`custom_domain: true`) in `wrangler.jsonc` so every deploy keeps it.
+The old address, die.lukeghanna.com, is attached the same way while the move runs. Zone redirect rules on lukeghanna.com send it to die.lukehanna.com (308), except `/__move/*` and `/sw.js`, which reach the Worker's move kit. Remove the old route once the move is over.
 Its `workers.dev` URL is turned off (`"workers_dev": false`): traffic there skipped the zone, so no WAF or rate-limiting rule could ever stop it, and an hour of it on 2026-10-26 caused ~800 CPU-limit errors. Don't turn it back on.
 
 **Raise Neon's scale-to-zero idle timeout from the 5-minute default to 1 hour** (Neon → project → Settings → Compute).
